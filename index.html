@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wacuci - Laundry Self-Service Modern</title>
+    
+    <!-- Impor Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Impor Font Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Konfigurasi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    // Menggunakan font 'Inter' sebagai font utama
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    // Menggunakan skema warna 'violet' sebagai warna 'ungu' utama
+                    colors: {
+                        primary: tailwind.colors.violet,
+                        accent: tailwind.colors.amber,
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Menambahkan scrolling yang halus */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Style kustom untuk scrollbar di pencari lokasi */
+        .branch-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        .branch-list::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .branch-list::-webkit-scrollbar-thumb {
+            background: #a78bfa; /* primary-400 */
+            border-radius: 10px;
+        }
+        .branch-list::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6; /* primary-500 */
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-gray-50 text-gray-900">
+
+    <!-- Header & Navigasi -->
+    <header class="bg-white/95 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-3xl font-black text-primary-600">
+                WACUCI
+            </a>
+            
+            <!-- Link Navigasi (Desktop) -->
+            <div class="hidden md:flex items-center space-x-7">
+                <a href="#beranda" class="text-gray-600 hover:text-primary-600 font-semibold">Beranda</a>
+                <a href="#layanan" class="text-gray-600 hover:text-primary-600 font-semibold">Layanan</a>
+                <a href="#cara-kerja" class="text-gray-600 hover:text-primary-600 font-semibold">Cara Kerja</a>
+                <a href="#lokasi" class="text-gray-600 hover:text-primary-600 font-semibold">Lokasi</a>
+            </div>
+            
+            <!-- Tombol CTA (Desktop) -->
+            <a href="#lokasi" class="hidden md:block bg-primary-600 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg hover:bg-primary-700 transition duration-300 ease-in-out transform hover:scale-105">
+                Cari Cabang
+            </a>
+
+            <!-- Tombol Menu (Mobile) -->
+            <button class="md:hidden text-primary-600" id="mobile-menu-button">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <!-- Menu Mobile (Tampil/Sembunyi dengan JS) -->
+        <div id="mobile-menu" class="md:hidden hidden px-4 pt-2 pb-4 space-y-2 bg-white">
+            <a href="#beranda" class="block text-gray-600 hover:text-primary-600 font-semibold py-2">Beranda</a>
+            <a href="#layanan" class="block text-gray-600 hover:text-primary-600 font-semibold py-2">Layanan</a>
+            <a href="#cara-kerja" class="block text-gray-600 hover:text-primary-600 font-semibold py-2">Cara Kerja</a>
+            <a href="#lokasi" class="block text-gray-600 hover:text-primary-600 font-semibold py-2">Lokasi</a>
+            <a href="#lokasi" class="block w-full text-center bg-primary-600 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg hover:bg-primary-700 transition duration-300">
+                Cari Cabang
+            </a>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main>
+
+        <!-- Bagian Hero -->
+        <section id="beranda" class="relative bg-gray-900 text-white overflow-hidden min-h-[600px] flex items-center">
+            <!-- Background Image dengan Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://lh3.googleusercontent.com/p/AF1QipNQPIJUZYmG88T7BxVyM8hE6R_G8AukmZt3gsc=s1360-w1360-h1020-rw" 
+                     alt="Interior Wacuci Laundry" 
+                     class="w-full h-full object-cover">
+                <!-- Gradient Overlay agar teks terbaca -->
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-900/80 to-primary-900/40"></div>
+            </div>
+
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-40 relative z-10 text-center md:text-left">
+                <div class="max-w-3xl">
+                    <span class="inline-block py-1 px-3 rounded-full bg-accent-400/20 text-accent-300 text-sm font-bold mb-4 border border-accent-400/30 backdrop-blur-sm">
+                        ✨ Outlet Laundry Terbersih & Ternyaman
+                    </span>
+                    <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight drop-shadow-lg">
+                        Laundry Self-Service <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-primary-200">Cepat & Modern</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl shadow-black drop-shadow-md">
+                        Selamat datang di Wacuci! Pakaian bersih, kering, dan wangi hanya dalam 1 jam dengan mesin canggih di lingkungan yang nyaman.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#cara-kerja" class="bg-accent-500 text-primary-900 px-8 py-4 rounded-xl font-bold text-lg shadow-xl hover:bg-accent-400 transition duration-300 ease-in-out transform hover:scale-105">
+                            Mulai Mencuci
+                        </a>
+                        <a href="#galeri" class="px-8 py-4 rounded-xl font-bold text-lg border-2 border-white/30 hover:bg-white/10 text-white transition duration-300 backdrop-blur-sm">
+                            Lihat Suasana
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Layanan / Fitur Unggulan -->
+        <section id="layanan" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-primary-600 font-semibold uppercase tracking-wider">Layanan Kami</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mt-2">Kenapa Wacuci?</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Kami merancang pengalaman laundry self-service terbaik untuk Anda.
+                    </p>
+                </div>
+                
+                <!-- Grid Fitur -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Fitur 1: Cepat -->
+                    <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 transform hover:-translate-y-2 transition-all duration-300 ease-in-out">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Cuci Kering 1 Jam</h3>
+                        <p class="text-gray-600">Tidak perlu menunggu berhari-hari. Dari kotor jadi bersih dan kering sempurna hanya dalam 60 menit.</p>
+                    </div>
+                    
+                    <!-- Fitur 2: Mesin Premium -->
+                    <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 transform hover:-translate-y-2 transition-all duration-300 ease-in-out">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.97l-2.308 1.538a2 2 0 01-2.28 0l-2.308-1.538a6 6 0 00-3.86-.97l-2.387.477a2 2 0 00-1.022.547H3a2 2 0 00-2 2v3a2 2 0 002 2h18a2 2 0 002-2v-3a2 2 0 00-2-2h-1.572z" />
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Mesin Premium</h3>
+                        <p class="text-gray-600">Kami menggunakan mesin cuci & pengering standar industri dari USA yang merawat pakaian Anda.</p>
+                    </div>
+                    
+                    <!-- Fitur 3: Harga Terjangkau -->
+                    <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 transform hover:-translate-y-2 transition-all duration-300 ease-in-out">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Harga Jujur</h3>
+                        <p class="text-gray-600">Sistem pembayaran transparan per koin. Gratis deterjen & pewangi premium setiap cuci.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Bagian Cara Kerja -->
+        <section id="cara-kerja" class="py-20 md:py-28 bg-primary-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-primary-600 font-semibold uppercase tracking-wider">Cara Kerja</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mt-2">Semudah Itu!</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Hanya butuh 4 langkah sederhana untuk pakaian bersih sempurna.
+                    </p>
+                </div>
+                
+                <!-- Grid Langkah -->
+                <div class="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- Garis Penghubung (Dekorasi Desktop) -->
+                    <div class="hidden md:block absolute top-1/2 -translate-y-1/2 left-0 w-full h-1 border-t-2 border-dashed border-primary-300 -mt-10"></div>
+                    
+                    <!-- Langkah 1 -->
+                    <div class="relative bg-white p-6 rounded-2xl shadow-lg z-10">
+                        <span class="absolute -top-4 -left-3 w-10 h-10 bg-primary-600 text-white rounded-full flex items-center justify-center text-lg font-bold shadow-md">1</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4 mb-2">Beli Koin</h3>
+                        <p class="text-gray-600 text-sm">Tukar uang Anda dengan koin di kasir otomatis. Bisa bayar tunai atau QRIS.</p>
+                    </div>
+                    <!-- Langkah 2 -->
+                    <div class="relative bg-white p-6 rounded-2xl shadow-lg z-10">
+                        <span class="absolute -top-4 -left-3 w-10 h-10 bg-primary-600 text-white rounded-full flex items-center justify-center text-lg font-bold shadow-md">2</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4 mb-2">Masukkan Pakaian</h3>
+                        <p class="text-gray-600 text-sm">Pilih mesin cuci, masukkan pakaian Anda, dan tambahkan deterjen gratis.</p>
+                    </div>
+                    <!-- Langkah 3 -->
+                    <div class="relative bg-white p-6 rounded-2xl shadow-lg z-10">
+                        <span class="absolute -top-4 -left-3 w-10 h-10 bg-primary-600 text-white rounded-full flex items-center justify-center text-lg font-bold shadow-md">3</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4 mb-2">Mulai Mencuci</h3>
+                        <p class="text-gray-600 text-sm">Masukkan koin, pilih suhu air (dingin/hangat/panas), dan tekan 'Start'.</p>
+                    </div>
+                    <!-- Langkah 4 -->
+                    <div class="relative bg-white p-6 rounded-2xl shadow-lg z-10">
+                        <span class="absolute -top-4 -left-3 w-10 h-10 bg-primary-600 text-white rounded-full flex items-center justify-center text-lg font-bold shadow-md">4</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4 mb-2">Keringkan</h3>
+                        <p class="text-gray-600 text-sm">Pindahkan ke mesin pengering, masukkan koin, dan pakaian kering sempurna dalam 30 menit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Galeri Suasana (BARU) -->
+        <section id="galeri" class="py-20 bg-white overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <!-- Teks Deskripsi -->
+                    <div class="md:w-1/3">
+                        <span class="text-primary-600 font-semibold uppercase tracking-wider">Galeri Outlet</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-6">Nyaman Seperti di Rumah Sendiri</h2>
+                        <p class="text-gray-600 text-lg mb-8">
+                            Kami menjamin kebersihan outlet setiap saat. Ruang tunggu yang nyaman, ber-AC, dan mesin-mesin modern yang terawat siap melayani Anda.
+                        </p>
+                        <div class="flex items-center gap-4 text-primary-700 font-medium">
+                            <div class="flex -space-x-2">
+                                <div class="w-10 h-10 rounded-full bg-gray-200 border-2 border-white flex items-center justify-center text-xs">User</div>
+                                <div class="w-10 h-10 rounded-full bg-gray-300 border-2 border-white flex items-center justify-center text-xs">User</div>
+                                <div class="w-10 h-10 rounded-full bg-gray-400 border-2 border-white flex items-center justify-center text-xs">+2k</div>
+                            </div>
+                            <span>Pelanggan Puas</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Foto -->
+                    <div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Foto Mesin -->
+                        <div class="relative group rounded-2xl overflow-hidden shadow-xl h-64 sm:h-80">
+                            <img src="https://lh3.googleusercontent.com/p/AF1QipOZA2BO3LP84mf4xJx_45bJr45MKjD0qiqkYek=s1360-w1360-h1020-rw" 
+                                 alt="Mesin Cuci Wacuci" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                                <span class="text-white font-semibold">Mesin High-Tech</span>
+                            </div>
+                        </div>
+                        <!-- Foto Interior/Suasana -->
+                        <div class="relative group rounded-2xl overflow-hidden shadow-xl h-64 sm:h-80 sm:mt-12">
+                            <img src="https://lh3.googleusercontent.com/p/AF1QipOv2zwzFKX7UikCz2shcW_pvMF1Y2RK81jv9Ww=s1360-w1360-h1020-rw" 
+                                 alt="Suasana Wacuci" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                                <span class="text-white font-semibold">Ruang Tunggu Nyaman</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Bagian Lokasi (Perbaikan Struktur) -->
+        <section id="lokasi" class="py-20 md:py-28 bg-primary-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-primary-600 font-semibold uppercase tracking-wider">Lokasi Cabang</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mt-2">Temukan 20+ Cabang Kami</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Kami hadir di banyak lokasi di Jabodetabek untuk melayani Anda.
+                    </p>
+                </div>
+
+                <!-- Kontainer Pencari Lokasi -->
+                <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100">
+                    <!-- Search Bar -->
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="relative">
+                            <input type="text" id="branch-search-input" 
+                                   placeholder="Ketik nama daerah (cth: Bintaro, Depok)" 
+                                   class="w-full px-5 py-4 pl-12 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            <svg class="w-6 h-6 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <!-- Daftar Cabang (Scrollable) -->
+                    <div id="branch-list-container" class="branch-list max-h-96 overflow-y-auto divide-y divide-gray-100">
+                        <!-- Konten Cabang akan di-render oleh JavaScript -->
+                        <div class="p-6 text-center text-gray-500">
+                            Memuat daftar cabang...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-primary-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <!-- Kolom 1: Logo & Deskripsi -->
+                <div>
+                    <a href="#" class="text-3xl font-black text-white mb-4 inline-block">
+                        WACUCI
+                    </a>
+                    <p class="text-primary-300">
+                        Solusi laundry self-service modern, cepat, dan terjangkau di Jabodetabek.
+                    </p>
+                </div>
+                
+                <!-- Kolom 2: Link Cepat -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Navigasi</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#layanan" class="hover:text-white">Layanan</a></li>
+                        <li><a href="#cara-kerja" class="hover:text-white">Cara Kerja</a></li>
+                        <li><a href="#lokasi" class="hover:text-white">Lokasi Cabang</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Media Sosial -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Ikuti Kami</h4>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary-700 hover:bg-primary-600 rounded-full flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-700 hover:bg-primary-600 rounded-full flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zM12 4.877a7.123 7.123 0 100 14.246 7.123 7.123 0 000-14.246zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z" clip-rule="evenodd" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-primary-800 pt-8 text-center text-primary-300 text-sm">
+                <p>&copy; 2025 Wacuci Laundry. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk Mobile Menu & Store Locator -->
+    <script>
+        // --- Mobile Menu Toggle ---
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Store Locator Logic ---
+
+        // ==========================================================
+        // !! PENTING: Tambahkan semua 20+ cabang Anda di sini !!
+        // "name": Nama Cabang (untuk pencarian)
+        // "address": Alamat lengkap
+        // "mapUrl": Link Google Maps
+        // ==========================================================
+        const allBranches = [
+            {
+                // Ini adalah data yang saya temukan dari Google
+                name: "Wacuci Lenteng Agung",
+                address: "Jl. Tj. Barat Selatan No.5A, RT.2/RW.2, Lenteng Agung, Kec. Jagakarsa, Kota Jakarta Selatan, DKI Jakarta 12530",
+                mapUrl: "https://maps.google.com/" 
+            },
+            {
+                // Ini adalah contoh data placeholder. Ganti dengan data Anda.
+                name: "Wacuci Bintaro Sektor 3",
+                address: "Jl. Bintaro Utama 3, Pondok Aren, Tangerang Selatan",
+                mapUrl: "https://maps.google.com/"
+            },
+            {
+                name: "Wacuci Kelapa Gading",
+                address: "Jl. Boulevard Raya Blok QJ1 No. 1, Kelapa Gading, Jakarta Utara",
+                mapUrl: "https://maps.google.com/"
+            },
+            {
+                name: "Wacuci Gading Serpong",
+                address: "Ruko Bolsena Blok A No. 17, Gading Serpong, Tangerang",
+                mapUrl: "https://maps.google.com/"
+            },
+            {
+                name: "Wacuci Depok Margonda",
+                address: "Jl. Margonda Raya No. 300, Beji, Kota Depok",
+                mapUrl: "https://maps.google.com/"
+            },
+            {
+                name: "Wacuci Bekasi Summarecon",
+                address: "Ruko Sinpasa Blok C No. 5, Summarecon Bekasi, Kota Bekasi",
+                mapUrl: "https://maps.google.com/"
+            }
+            // ... Tambahkan 14+ cabang Anda yang lain di sini
+        ];
+
+        const searchInput = document.getElementById('branch-search-input');
+        const listContainer = document.getElementById('branch-list-container');
+
+        // Fungsi untuk me-render daftar cabang ke HTML
+        function renderBranchList(branches) {
+            // Kosongkan daftar
+            listContainer.innerHTML = '';
+
+            // Jika tidak ada hasil
+            if (branches.length === 0) {
+                listContainer.innerHTML = `<div class="p-6 text-center text-gray-500">Lokasi tidak ditemukan. Coba kata kunci lain.</div>`;
+                return;
+            }
+
+            // Buat HTML untuk setiap cabang
+            branches.forEach(branch => {
+                const branchElement = document.createElement('div');
+                branchElement.className = 'p-6 hover:bg-primary-50 transition-colors duration-200';
+                
+                branchElement.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="text-lg font-bold text-primary-700">${branch.name}</h4>
+                            <p class="text-gray-600 text-sm mt-1">${branch.address}</p>
+                        </div>
+                        <a href="${branch.mapUrl}" target="_blank" 
+                           class="ml-4 flex-shrink-0 bg-primary-100 text-primary-700 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-primary-200 transition-all">
+                           Lihat Peta
+                        </a>
+                    </div>
+                `;
+                listContainer.appendChild(branchElement);
+            });
+        }
+
+        // Event listener untuk input pencarian
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredBranches = allBranches.filter(branch => 
+                branch.name.toLowerCase().includes(searchTerm) || 
+                branch.address.toLowerCase().includes(searchTerm)
+            );
+            renderBranchList(filteredBranches);
+        });
+
+        // Render semua cabang saat halaman pertama kali dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBranchList(allBranches);
+        });
+
+    </script>
+
+</body>
+</html>
